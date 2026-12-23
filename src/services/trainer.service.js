@@ -15,3 +15,15 @@ export function updateTrainerFee(trainerId, hourlyFee) {
     body: { hourlyFee: Number(hourlyFee) },
   });
 }
+
+export function createTrainer(name) {
+  return request('/api/trainers/createTrainer', { method: 'POST', body: { name: name.trim() } });
+}
+
+export function updateTrainer(id, name) {
+  return request(`/api/trainers/updateTrainer/${id}`, { method: 'PUT', body: { name: name.trim() } });
+}
+
+export function deleteTrainer(id) {
+  return request(`/api/trainers/deleteTrainer/${id}`, { method: 'DELETE' });
+}

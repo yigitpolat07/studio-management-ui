@@ -25,6 +25,8 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
       ? 'API’ye ulaşılamadı. API kapalı olabilir; bağlantıyı ve CORS ayarını kontrol edin.'
       : 'API yanıtı alınamadı. İşlem kaydedilmiş olabilir; yeniden göndermeden önce listeyi yenileyerek kontrol edin.');
   }
+  // Başarılı silme işlemi 204 döndürür; okunacak JSON yoktur.
+  if (response.status === 204) return null;
   // API'nin JSON yanıtını JavaScript'te kullanabileceğimiz veriye dönüştürürüz.
   const data = await response.json().catch(() => null);
   if (!response.ok) {
@@ -40,6 +42,13 @@ export function studioDate() {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const value = (key) => parts.find((part) => part.type === key).value;
   return `${value('year')}-${value('month')}-${value('day')}`;
+}
+
+// '2026-12-22' biçimindeki tarihe gün ekler.
+export function addDays(date, days) {
+  const result = new Date(`${date}T00:00:00Z`);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result.toISOString().slice(0, 10);
 }
 
 export const money = (value) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(value);
