@@ -1,9 +1,10 @@
 // Üye listesini, aramayı ve üye ekleme veya düzenleme ekranını yönetir.
 import { useCallback, useState } from 'react';
-import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
+import { createMember, deleteMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { nameField } from '../components/EditForm.jsx';
+import DeleteButton from '../components/DeleteButton.jsx';
 import Icon from '../components/Icon.jsx';
 
 function MemberEditor({ id, onSaved, onCancel }) {
@@ -35,6 +36,7 @@ export default function MembersPage({ startCreating = false }) {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');
+  const [error, setError] = useState(null);
   return (
     <>
       <PageHeading
@@ -61,6 +63,7 @@ export default function MembersPage({ startCreating = false }) {
           {notice}
         </p>
       )}
+      <ErrorMessage error={error} />
       {editing && (
         <MemberEditor
           key={editing.id || 'new'}
@@ -126,12 +129,28 @@ export default function MembersPage({ startCreating = false }) {
                             >
                               Düzenle
                             </button>
+                            <a className="text-button" href={`#body-map/${member.id}`}>
+                              Harita
+                            </a>
                             <a className="text-button" href={`#registrations/${member.id}`}>
                               Ders kayıtları
                             </a>
                             <a className="text-button" href={`#dues/${member.id}`}>
                               Aidatlar
                             </a>
+                            <DeleteButton
+                              ariaLabel={`${member.name} #${member.id} üyesini sil`}
+                              question={`${member.name} (#${member.id}) silinsin mi? Ders ve oturum kayıtları da silinir.`}
+                              onError={setError}
+                              onDelete={async () => {
+                                setNotice('');
+                                await deleteMember(member.id);
+                                if (editing?.id === member.id) setEditing(null);
+                                setNotice(`${member.name} (#${member.id}) silindi.`);
+                                // Silme başarılı olunca listeyi API'den yeniden alırız.
+                                members.reload();
+                              }}
+                            />
                           </div>
                         </td>
                       </tr>

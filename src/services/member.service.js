@@ -54,3 +54,8 @@ export function updateMemberDue(memberId, period, { amount, isPaid }) {
     body: { amount: Number(amount), isPaid },
   });
 }
+
+// Silme ada göre değil üye numarasına göre yapılır.
+export function deleteMember(memberId) {
+  return request(`/api/members/deleteMember/${memberId}`, { method: 'DELETE' });
+}

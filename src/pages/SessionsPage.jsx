@@ -4,14 +4,16 @@ import { studioDate } from '../api.js';
 import { getLessonTypes, getRooms } from '../services/catalog.service.js';
 import {
   createSession,
+  deleteSession,
   getSessionById,
   getSessions,
   updateSession,
 } from '../services/session.service.js';
 import { getTrainers } from '../services/trainer.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm from '../components/EditForm.jsx';
+import DeleteButton from '../components/DeleteButton.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
 import Icon from '../components/Icon.jsx';
 
@@ -95,6 +97,7 @@ export default function SessionsPage({ startCreating = false }) {
   const [roomId, setRoomId] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');
+  const [error, setError] = useState(null);
   const rooms = useResource(getRooms);
   const loadSessions = useCallback(
     (options) => getSessions({ date, roomId }, options),
@@ -134,6 +137,7 @@ export default function SessionsPage({ startCreating = false }) {
           {notice}
         </p>
       )}
+      <ErrorMessage error={error} />
       <Resource
         resource={rooms}
         empty="Henüz salon bulunmuyor. Oturum oluşturmak için salon gerekiyor."
@@ -210,6 +214,20 @@ export default function SessionsPage({ startCreating = false }) {
                 setNotice('');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              renderDelete={(session) => (
+                <DeleteButton
+                  ariaLabel={`${session.lesson}, ${session.time} oturumunu sil`}
+                  question={`${session.lesson} (${session.time}) oturumu silinsin mi? Oturumun katılımcı kayıtları da silinir, üyeler kalır.`}
+                  onError={setError}
+                  onDelete={async () => {
+                    setNotice('');
+                    await deleteSession(session.id);
+                    if (editing?.id === session.id) setEditing(null);
+                    setNotice('Oturum silindi.');
+                    sessions.reload();
+                  }}
+                />
+              )}
             />
           )}
         </Resource>

@@ -1,40 +1,74 @@
-# Studio Management UI
+# Denge – Studio Management UI
 
-İzmir Tınaztepe Üniversitesi BPR215 dersinde kullanılan React + Vite stüdyo yönetim paneli. Genel Bakış, Ders Programı, Üyeler ve üye işlemleri, Salonlar, Eğitmenler ve Ders Türleri ekranlarını içerir.
+İnternet Programcılığı I ve Yazılım Mimarisi dersleri için hazırlanan fitness salonu yönetim paneli.
+Üyeleri, oturumları, aidatları ve raporları yönetir; üyenin geldiği derslerden **kas haritası** çıkarıp eksik bölgeye göre ders önerir. Veriyi yalnızca API'den alır; Supabase'e doğrudan bağlanmaz.
 
-## Yerelde çalıştırma
+**Teknolojiler:** React 19, Vite
 
-1. [Studio Management API](https://github.com/goncakoprulu/studio-management-api) projesini başlatın. Windows’ta Visual Studio’da `http` profilini seçin; terminalde proje klasöründen `dotnet run --launch-profile http` kullanabilirsiniz.
-2. [Swagger’ı açın](http://localhost:5050/swagger/index.html). `GET /api/dashboard/getDashboardSummary` isteğinin JSON döndürdüğünü kontrol edin.
-3. Node.js 22.12 veya üzeriyle bu deponun kökünde `npm ci`, ardından `npm run dev` çalıştırın. Paneli [localhost:5173](http://localhost:5173) adresinde açın.
-4. API başka adreste çalışıyorsa `.env.example` dosyasını örnek alıp `.env.local` dosyasında `VITE_API_URL` değerini değiştirin ve Vite’ı yeniden başlatın. Bu adrese `/api` veya `/swagger` eklemeyin. Frontend adresi değişirse API’nin izinli CORS adreslerini de kontrol edin.
+- API reposu: https://github.com/yigitpolat07/studio-management-api
+- Başlangıç UI reposu: https://github.com/goncakoprulu/studio-management-starter
+- Başlangıç API reposu: https://github.com/goncakoprulu/studio-management-api
 
-Üretim derlemesini kontrol etmek için: `npm run build`.
+## Çalıştırma
 
-### Önceki sürümden geçiş
+1. Önce API'yi başlatın (Supabase ayarı API reposunun README dosyasındadır).
+2. Node.js 22.12 veya üzeriyle bu klasörde:
 
-API ve UI depolarını birlikte güncelleyin. Çalışan API’yi durdurup güncel sürümü yeniden başlatın; ardından UI’ı yeniden çalıştırın. UI yalnızca işlem adı açıkça yazan adresleri kullanır. Örneğin üye listesi `GET /api/members/getMembers` isteğiyle gelir. Eski kısa adres için bir yedek istek gönderilmez.
+```sh
+npm ci
+npm run dev
+```
 
-Doğrulamak için Swagger’da `GET /api/members/getMembers` isteğini çalıştırın. Ardından tarayıcıda **Network → Fetch/XHR** açıkken **Üyeler** sayfasını açın. Aynı isteği seçip **Response** içindeki üyeleri ekrandaki listeyle karşılaştırın. Bu kontrolü API’nin yerel çalışma modunda yapın; herkese açık demo modu üye listesini göstermez.
+3. http://localhost:5173 adresini açın.
 
+API başka adresteyse `.env.example` dosyasını `.env.local` adıyla kopyalayıp `VITE_API_URL` değerini değiştirin.
+Servis testleri: `npm test` · Derleme: `npm run build`
 
 ## Dosya düzeni
 
-- `src/pages/`: Sayfaların içerikleri ve ekran akışları.
-- `src/layouts/DashboardLayout.jsx`: Menü, üst bar, sayfa içeriği ve footer için ortak yerleşim.
-- `src/components/`: Sidebar, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
-- `src/services/`: İstek adresleri, HTTP yöntemleri ve gönderilecek veri; her konu kendi servisinde.
-  - `dashboard.service.js` genel bakış özetini, `session.service.js` ders programını ve oturum işlemlerini yönetir.
-  - `member.service.js` üyeler, ders kayıtları ve aidatları; `trainer.service.js` eğitmenleri ve ücretlerini yönetir.
-  - `catalog.service.js` salonları ve ders türlerini listeler.
-- `src/api.js`: Ortak API adresi, HTTP isteği ve hata işleme.
-- `src/hooks/useResource.js`: Bir servis fonksiyonunu çalıştırır; yükleme, hata, iptal ve yenileme durumlarını yönetir.
-- `src/studio-theme.css`: Renk, tipografi ve ortak görsel kimlik.
+| Klasör | Görevi |
+|---|---|
+| `src/pages/` | Sayfalar |
+| `src/components/` | Tekrar kullanılan parçalar (Sidebar, EditForm, DeleteButton…) |
+| `src/layouts/` | Ortak yerleşim (`DashboardLayout`) |
+| `src/services/` | API çağrıları; sayfalar doğrudan `fetch` kullanmaz |
+| `src/hooks/useResource.js` | Yükleniyor, hata ve yenileme durumları |
+| `src/api.js` | Ortak istek ve hata işleme |
 
-Örneğin üye listesini takip etmek için `MembersPage.jsx` → `getMembers()` (`member.service.js`) → `request()` (`api.js`) yolunu izleyin. Tarayıcıda Geliştirici Araçları → Network → Fetch/XHR bölümünde üye listesi için `GET /api/members/getMembers`, tek üye için `GET /api/members/getMemberById/1`, yeni üye için `POST /api/members/createMember` görünür. Servis adı ile URL’deki işlem adı aynıdır. Yeni bir istek eklerken adresi sayfaya değil ilgili servise yazın. Servis sözleşmesini kontrol etmek için `npm test` çalıştırın.
+Sayfa parametresi adresten gelir: `#session-members/5` → `App.jsx` içindeki `param` → `SessionMembersPage` sayfasının `sessionId` değeri.
 
-## Genel Bakış’ta hızlı işlemler
+## Hazır gelenler
 
-- **Yeni oturum** ve **Yeni üye** bağlantıları ilgili formu açar.
-- **Bugünkü oturumlar** bölümünde salon seçimi, yüklenen listeyi ek bir API isteği olmadan filtreler.
-- Üye listesindeki arama, ad veya tam üye numarasıyla çalışır.
+- Ortak yerleşim, menü, tema, Genel Bakış
+- Üye ve oturum ekleme, listeleme, düzenleme
+- Salon, eğitmen, ders türü listeleme; eğitmen ücreti
+- Üyenin ders türü kayıtları ve kişi bazlı aidat ekranı
+
+## Değiştirdiklerim
+
+- `MembersPage`, `SessionsPage`: silme
+- `CatalogPage`: salon, eğitmen ve ders türü için ekleme, düzenleme, silme
+- `MemberRecordsPage`: hatalı dönem kaydını silme
+- `ScheduleTable`: Katılımcılar ve Sil işlemleri
+- `HomePage`, `studio-theme.css`: yeni açılış alanı ve renkler
+- `api.js`: 204 yanıtı ve `addDays`; `App.jsx`, `Sidebar.jsx`: yeni sayfalar
+
+## Eklediklerim
+
+**Vücut Haritası (özgün özellik)**
+- `BodyMapPage`: üyenin haritası, denge puanı, ders önerileri, hedef/dikkat bölgeleri, yazdırılabilir vücut karnesi
+- `ProgramMapPage`: haftanın programının ihmal ettiği bölgeler ve üyelerin denge sıralaması
+- `LessonEffectsPage`: figüre tıklayarak dersin etkilerini ayarlama
+- `BodyFigure` (SVG insan figürü), `RegionBars`, `BalanceScore`, `BalanceTable` bileşenleri; `bodyMap.service.js`
+
+**Yönetim ekranları**
+
+- `SessionMembersPage`: oturuma üye ekleme, yoklama, yanlış kaydı kaldırma
+- `DueListPage`: ay bazında aidat ekleme, ödendi/bekliyor değiştirme, silme
+- `ReportsPage`: haftalık ve aylık tahsilat, ayrı bekleyen toplamı
+- `DeleteButton`, `DueTable` bileşenleri; `due.service.js`, `report.service.js`
+- **Ek özellikler:** Haftalık Takvim ve raporu Excel'de açılan CSV olarak indirme
+
+## Yapay zekâ kullanımı
+
+Geliştirmede yapay zekâ (Claude) desteği alındı.
