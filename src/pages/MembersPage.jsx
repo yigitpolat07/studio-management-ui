@@ -129,6 +129,9 @@ export default function MembersPage({ startCreating = false }) {
                             >
                               Düzenle
                             </button>
+                            <a className="text-button" href={`#body-map/${member.id}`}>
+                              Harita
+                            </a>
                             <a className="text-button" href={`#registrations/${member.id}`}>
                               Ders kayıtları
                             </a>

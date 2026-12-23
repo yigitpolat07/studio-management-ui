@@ -2,7 +2,9 @@
 import { useCallback, useState } from 'react';
 import { dateLabel } from '../api.js';
 import { getMembers } from '../services/member.service.js';
-import { addSessionMember, deleteSessionMember, getSessionById, getSessionMembers } from '../services/session.service.js';
+import {
+  addSessionMember, deleteSessionMember, getSessionById, getSessionMembers, updateAttendance,
+} from '../services/session.service.js';
 import useResource from '../hooks/useResource.js';
 import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm from '../components/EditForm.jsx';
@@ -17,9 +19,21 @@ export default function SessionMembersPage({ sessionId }) {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState(null);
 
+  async function changeAttendance(member) {
+    setError(null);
+    setNotice('');
+    try {
+      await updateAttendance(sessionId, member.id, !member.attended);
+      setNotice(`${member.name}: ${member.attended ? 'gelmedi' : 'geldi'} olarak işaretlendi. Vücut haritası güncellendi.`);
+      participants.reload();
+    } catch (failure) {
+      setError(failure);
+    }
+  }
+
   return (
     <>
-      <PageHeading title="Oturum Katılımcıları" description="Üyeyi oturuma kaydedin veya yanlış kaydı kaldırın.">
+      <PageHeading title="Oturum Katılımcıları" description="Üyeyi oturuma kaydedin, yoklama alın veya yanlış kaydı kaldırın.">
         <a className="button secondary" href="#sessions">Ders programına dön</a>
       </PageHeading>
       {notice && <p className="success" role="status">{notice}</p>}
@@ -60,13 +74,23 @@ export default function SessionMembersPage({ sessionId }) {
                 {(list) => (
                   <div className="table-scroll" role="region" aria-label="Katılımcı listesi" tabIndex="0">
                     <table>
-                      <thead><tr><th>Üye</th><th>Üye no</th><th>İşlem</th></tr></thead>
+                      <thead><tr><th>Üye</th><th>Üye no</th><th>Yoklama</th><th>İşlemler</th></tr></thead>
                       <tbody>
                         {list.map((member) => (
                           <tr key={member.id}>
                             <td className="lesson-name">{member.name}</td>
                             <td>#{member.id}</td>
                             <td>
+                              <span className={`badge ${member.attended ? 'paid' : 'unrecorded'}`}>
+                                {member.attended ? 'Geldi' : 'İşaretlenmedi'}
+                              </span>
+                            </td>
+                            <td>
+                              <div className="row-actions">
+                              <button className="text-button" onClick={() => changeAttendance(member)}>
+                                {member.attended ? 'Gelmedi yap' : 'Geldi yap'}
+                              </button>
+                              <a className="text-button" href={`#body-map/${member.id}`}>Harita</a>
                               <DeleteButton
                                 label="Kaydı kaldır"
                                 question={`${member.name} (#${member.id}) bu oturumdan çıkarılsın mı? Üye ve oturum silinmez.`}
@@ -78,6 +102,7 @@ export default function SessionMembersPage({ sessionId }) {
                                   participants.reload();
                                 }}
                               />
+                              </div>
                             </td>
                           </tr>
                         ))}
