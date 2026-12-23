@@ -1,0 +1,25 @@
+/* Vücut Haritası: insan figürü, renk ölçeği, öneriler ve yazdırma görünümü. */
+:root{--level-0:#d9e0e9;--level-1:#fbc9a9;--level-2:#f0824f;--level-3:#bf3418}
+.body-sides{display:flex;justify-content:center;gap:10px}.body-side{margin:0;flex:1;max-width:215px;text-align:center}.body-side svg{width:100%;height:auto;display:block}.body-side figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.body-skin{fill:#eef2f7;stroke:#c3cddb;stroke-width:1}
+.muscle{stroke:#fff;stroke-width:1.4;transition:fill .2s}.muscle.level-0{fill:var(--level-0)}.muscle.level-1{fill:var(--level-1)}.muscle.level-2{fill:var(--level-2)}.muscle.level-3{fill:var(--level-3)}
+.muscle.clickable{cursor:pointer}.muscle.clickable:hover,.muscle.clickable:focus-visible{stroke:#14233f;stroke-width:2;outline:none}
+.muscle.focus,.mark-dot.focus{fill:#2347b8;background:#2347b8}.muscle.care,.mark-dot.care{fill:#e2a400;background:#e2a400}
+.mark-dot,.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.body-legend{display:flex;justify-content:center;gap:16px;font-size:.8rem;color:var(--muted);margin:12px 0 0}
+.swatch.level-0,.bar .level-0{background:var(--level-0)}.swatch.level-1,.bar .level-1{background:var(--level-1)}.swatch.level-2,.bar .level-2{background:var(--level-2)}.swatch.level-3,.bar .level-3{background:var(--level-3)}
+.map-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;padding:28px;align-items:center}
+.balance-score{margin:20px 0 10px}.balance-score strong{font-size:4rem;line-height:1;letter-spacing:-.04em}.balance-score span{color:var(--muted);margin-left:8px}.balance-score p{margin:6px 0 0;font-size:.9rem;font-weight:600}
+.region-bars{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px;font-size:.88rem}.region-bars li{display:grid;grid-template-columns:84px 1fr 28px;gap:12px;align-items:center}.region-bars strong{text-align:right}
+.bar{background:#eef2f7;border-radius:4px;height:11px;overflow:hidden}.bar i{display:block;height:100%}
+.day-buttons{display:flex;gap:8px;flex-wrap:wrap}.day-buttons [aria-pressed=true]{background:#14233f;color:#fff}
+.recommendations{list-style:none;padding:0;margin:20px 0 0}.recommendations li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--border)}.recommendations strong,.recommendations .muted{display:block}.recommendations .muted{font-size:.82rem}.recommendations p{margin:6px 0 0;font-size:.88rem}.care-text{color:#7a5800;font-weight:600}
+.lesson-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.lesson-tabs a{padding:9px 16px;border-radius:9px;background:#fff;border:1px solid var(--border);font-weight:600;font-size:.88rem}.lesson-tabs a[aria-current]{background:#14233f;color:#fff}
+.effect-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.hero-figure{position:absolute;right:34px;top:14px;bottom:10px;width:310px;display:flex;flex-direction:column;align-items:center;justify-content:center}.hero-figure .body-side{max-width:112px}.hero-figure .body-sides{gap:26px}.hero-figure .body-side figcaption{display:none}.hero-figure p{color:#d3dcec;font-size:.78rem;margin:8px 0 0}.hero-figure .body-skin{fill:#22386a;stroke:#3a5490}.hero-figure .level-0{fill:#3f5a96}.hero-figure .muscle{stroke:#14233f}.hero-figure .loading{background:none;color:#d3dcec}
+.studio-welcome{min-height:330px}.studio-welcome-copy{max-width:58%}.studio-welcome h1{font-size:clamp(2.2rem,4.2vw,3.7rem)}
+@media(max-width:980px){.map-panel{grid-template-columns:1fr}.hero-figure{width:240px;right:14px}.hero-figure .body-side{max-width:90px}}
+@media(max-width:760px){.map-panel{padding:18px}.hero-figure{position:static;width:auto;padding:0 0 18px}.hero-figure .body-side{max-width:105px}.studio-welcome-copy{max-width:100%}.recommendations li{flex-direction:column;align-items:flex-start}}
+/* Vücut karnesi yazdırılırken yalnızca harita ve ders geçmişi kalır. */
+@media print{.sidebar,.toolbar,.app-footer,.no-print,.skip-link{display:none!important}.workspace{margin:0}main{padding:0}.map-panel{grid-template-columns:1fr 1fr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.selection-summary{background:#e9eefb;color:#22355a}
