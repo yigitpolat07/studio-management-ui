@@ -6,8 +6,9 @@ import { API_URL, ApiError } from '../src/api.js';
 import { getDashboardSummary } from '../src/services/dashboard.service.js';
 import { createLessonType, createRoom, deleteLessonType, deleteRoom, getLessonTypes, getRooms, updateLessonType, updateRoom } from '../src/services/catalog.service.js';
 import { createDue, deleteDue, getDues } from '../src/services/due.service.js';
+import { getLessonEffects, getMemberBalances, getMemberMap, getProgramMap, getRecommendations, getRegions, updateLessonEffects, updateMemberRegions } from '../src/services/bodyMap.service.js';
 import { getReport } from '../src/services/report.service.js';
-import { addSessionMember, createSession, deleteSession, deleteSessionMember, getSessionMembers, getWeeklySessions, getSessionById, getSessions, getTodaySessions, updateSession } from '../src/services/session.service.js';
+import { updateAttendance, addSessionMember, createSession, deleteSession, deleteSessionMember, getSessionMembers, getWeeklySessions, getSessionById, getSessions, getTodaySessions, updateSession } from '../src/services/session.service.js';
 import { createTrainer, deleteTrainer, updateTrainer, getTrainerFee, getTrainers, updateTrainerFee } from '../src/services/trainer.service.js';
 import {
   createMember, deleteMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
@@ -60,6 +61,15 @@ const cases = [
   ['due creation', () => createDue({ memberId: '1', period: '2026-12', amount: '1000', isPaid: true }), '/api/dues/createDue', 'POST', { memberId: 1, period: '2026-12', amount: 1000, isPaid: true }],
   ['due deletion', () => deleteDue(1, '2026-12'), '/api/dues/deleteDue/1/2026-12', 'DELETE'],
   ['report', () => getReport('2026-12-22'), '/api/reports/getReport?date=2026-12-22'],
+  ['attendance', () => updateAttendance(3, 8, true), '/api/sessions/updateAttendance/3/8', 'PUT', { attended: true }],
+  ['body regions', () => getRegions(), '/api/body-map/getRegions'],
+  ['member map', () => getMemberMap(3, 30), '/api/body-map/getMemberMap/3?days=30'],
+  ['member regions update', () => updateMemberRegions(3, [1], [2]), '/api/body-map/updateMemberRegions/3', 'PUT', { focusRegionIds: [1], careRegionIds: [2] }],
+  ['recommendations', () => getRecommendations(3), '/api/body-map/getRecommendations/3'],
+  ['member balances', () => getMemberBalances(), '/api/body-map/getMemberBalances'],
+  ['program map', () => getProgramMap('2026-12-22'), '/api/body-map/getProgramMap?date=2026-12-22'],
+  ['lesson effects', () => getLessonEffects(1), '/api/body-map/getLessonEffects/1'],
+  ['lesson effects update', () => updateLessonEffects(1, [{ regionId: 4, intensity: 3 }]), '/api/body-map/updateLessonEffects/1', 'PUT', { effects: [{ regionId: 4, intensity: 3 }] }],
 ];
 
 for (const [name, call, path, method = 'GET', body] of cases) {

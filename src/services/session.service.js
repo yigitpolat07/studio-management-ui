@@ -60,3 +60,8 @@ export function addSessionMember(sessionId, memberId) {
 export function deleteSessionMember(sessionId, memberId) {
   return request(`/api/sessions/deleteSessionMember/${sessionId}/${memberId}`, { method: 'DELETE' });
 }
+
+// Yoklama: attended true ise üye derse geldi demektir.
+export function updateAttendance(sessionId, memberId, attended) {
+  return request(`/api/sessions/updateAttendance/${sessionId}/${memberId}`, { method: 'PUT', body: { attended } });
+}
