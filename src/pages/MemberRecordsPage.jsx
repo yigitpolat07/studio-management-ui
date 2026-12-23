@@ -2,6 +2,7 @@
 import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
 import { getLessonTypes } from '../services/catalog.service.js';
+import { deleteDue } from '../services/due.service.js';
 import {
   getMemberDue,
   getMemberLessons,
@@ -12,8 +13,9 @@ import {
   updateMemberMonthlyFee,
 } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
+import DeleteButton from '../components/DeleteButton.jsx';
 import Icon from '../components/Icon.jsx';
 
 function Lessons({ memberId }) {
@@ -25,7 +27,8 @@ function Lessons({ memberId }) {
     <section className="panel form-panel">
       <h2>Kayıtlı ders türleri</h2>
       <p className="muted">
-        Üyenin ders türü kayıtlarıdır; tek bir oturuma katılım listesi değildir.
+        Üyenin ders türü kayıtlarıdır. Belirli bir oturuma üye eklemek için{' '}
+        <a className="text-button" href="#sessions">Ders Programı</a> → Katılımcılar bölümünü kullanın.
       </p>
       {notice && (
         <p className="success" role="status">
@@ -75,6 +78,7 @@ function PeriodDue({ memberId, period }) {
   );
   const due = useResource(loadDue);
   const [notice, setNotice] = useState('');
+  const [error, setError] = useState(null);
   return (
     <Resource resource={due}>
       {(data) => (
@@ -83,7 +87,7 @@ function PeriodDue({ memberId, period }) {
             <span
               className={`badge ${data.isRecorded ? (data.isPaid ? 'paid' : 'unpaid') : 'unrecorded'}`}
             >
-              {!data.isRecorded ? 'Henüz kaydedilmedi' : data.isPaid ? 'Ödendi' : 'Ödenmedi'}
+              {!data.isRecorded ? 'Henüz kaydedilmedi' : data.isPaid ? 'Ödendi' : 'Bekliyor'}
             </span>
             <strong>{money(data.amount)}</strong>
           </div>
@@ -110,6 +114,20 @@ function PeriodDue({ memberId, period }) {
               due.reload();
             }}
           />
+          <ErrorMessage error={error} />
+          {data.isRecorded && (
+            <DeleteButton
+              label="Bu dönem kaydını sil"
+              question={`${period} aidat kaydı silinsin mi?`}
+              onError={setError}
+              onDelete={async () => {
+                setNotice('');
+                await deleteDue(memberId, period);
+                setNotice('Dönem kaydı silindi.');
+                due.reload();
+              }}
+            />
+          )}
         </>
       )}
     </Resource>
@@ -186,7 +204,7 @@ export default function MemberRecordsPage({ kind, memberId }) {
   return (
     <>
       <PageHeading
-        title={isDues ? 'Aidatlar' : 'Ders Kayıtları'}
+        title={isDues ? 'Üye Aidatı' : 'Ders Kayıtları'}
         description={
           isDues
             ? 'Üye aidatlarını ve aylık ödeme durumlarını takip edin.'

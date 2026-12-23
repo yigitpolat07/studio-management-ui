@@ -10,6 +10,7 @@ const paths = {
   lessons: 'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M13 7a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 2',
   calendar: 'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 14h2 M14 14h2 M8 17h2',
   dues: 'M3 5h18v14H3z M3 10h18 M7 15h4',
+  report: 'M4 21V3 M4 21h17 M8 17v-5 M13 17V7 M18 17v-8',
   check: 'm5 12 4 4L19 6',
   refresh: 'M20 7v5h-5 M4 17v-5h5 M6 6a8 8 0 0 1 14 6 M4 12a8 8 0 0 0 14 6',
   menu: 'M4 6h16 M4 12h16 M4 18h16',

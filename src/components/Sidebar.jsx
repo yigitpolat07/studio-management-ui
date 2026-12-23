@@ -3,15 +3,17 @@ import Icon from './Icon.jsx';
 
 const groups = [
   { label: 'Günlük işler', links: [
-    ['home', 'Genel Bakış', 'home'], ['sessions', 'Ders Programı', 'calendar'],
-    ['members', 'Üyeler', 'members'], ['registrations', 'Ders Kayıtları', 'check'], ['dues', 'Aidatlar', 'dues'],
+    ['home', 'Genel Bakış', 'home'], ['sessions', 'Ders Programı', 'calendar'], ['calendar', 'Haftalık Takvim', 'calendar'],
+    ['members', 'Üyeler', 'members'], ['registrations', 'Ders Kayıtları', 'check'], ['due-list', 'Aidat Takibi', 'dues'], ['dues', 'Üye Aidatı', 'dues'],
+    ['reports', 'Raporlar', 'report'],
   ] },
   { label: 'Stüdyo ayarları', links: [
     ['rooms', 'Salonlar', 'rooms'], ['trainers', 'Eğitmenler', 'trainers'], ['lessons', 'Ders Türleri', 'lessons'],
   ] },
 ];
 
-export const navigation = groups.flatMap((group) => group.links);
+// Katılımcılar sayfası menüde yoktur ama başlığı buradan okunur.
+export const navigation = [...groups.flatMap((group) => group.links), ['session-members', 'Oturum Katılımcıları']];
 
 export default function Sidebar({ page, onNavigate, open }) {
   return <aside id="main-navigation" className={`sidebar ${open ? 'is-open' : ''}`}>
