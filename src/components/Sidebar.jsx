@@ -2,6 +2,9 @@
 import Icon from './Icon.jsx';
 
 const groups = [
+  { label: 'Vücut haritası', links: [
+    ['body-map', 'Üye Haritası', 'body'], ['program-map', 'Program Dengesi', 'report'], ['lesson-effects', 'Ders Etkileri', 'lessons'],
+  ] },
   { label: 'Günlük işler', links: [
     ['home', 'Genel Bakış', 'home'], ['sessions', 'Ders Programı', 'calendar'], ['calendar', 'Haftalık Takvim', 'calendar'],
     ['members', 'Üyeler', 'members'], ['registrations', 'Ders Kayıtları', 'check'], ['due-list', 'Aidat Takibi', 'dues'], ['dues', 'Üye Aidatı', 'dues'],
@@ -18,8 +21,8 @@ export const navigation = [...groups.flatMap((group) => group.links), ['session-
 export default function Sidebar({ page, onNavigate, open }) {
   return <aside id="main-navigation" className={`sidebar ${open ? 'is-open' : ''}`}>
     <a className="brand" href="#home" onClick={onNavigate}>
-      <span className="brand-mark"><Icon name="studio" size={25} /></span>
-      <span>Studio<span className="brand-caption">PILATES</span></span>
+      <span className="brand-mark"><Icon name="body" size={25} /></span>
+      <span>Denge<span className="brand-caption">VÜCUT HARİTASI</span></span>
     </a>
     <nav aria-label="Ana menü">
       {groups.map(({ label, links }) => <div className="nav-group" key={label}>
