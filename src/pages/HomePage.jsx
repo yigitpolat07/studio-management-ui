@@ -61,7 +61,7 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section aria-label="Stüdyo özeti" className="studio-overview">
+    <section aria-label="Salon özeti" className="studio-overview">
       <Resource resource={summary}>{(data) => <div className="stats-grid">
         <StatCard label="Salon" value={data.rooms} icon="rooms" tone="purple" href="#rooms" />
         <StatCard label="Üye" value={data.members} icon="members" tone="blue" href="#members" />

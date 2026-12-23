@@ -1,6 +1,6 @@
 # Denge – Studio Management UI
 
-İnternet Programcılığı I ve Yazılım Mimarisi dersleri için hazırlanan pilates stüdyosu yönetim paneli.
+İnternet Programcılığı I ve Yazılım Mimarisi dersleri için hazırlanan fitness salonu yönetim paneli.
 Üyeleri, oturumları, aidatları ve raporları yönetir; üyenin geldiği derslerden **kas haritası** çıkarıp eksik bölgeye göre ders önerir. Veriyi yalnızca API'den alır; Supabase'e doğrudan bağlanmaz.
 
 **Teknolojiler:** React 19, Vite

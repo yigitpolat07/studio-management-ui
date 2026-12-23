@@ -23,7 +23,7 @@ const catalogs = {
     create: createRoom,
     update: updateRoom,
     remove: deleteRoom,
-    description: 'Stüdyonuzdaki ders alanları.',
+    description: 'Spor salonunuzdaki antrenman alanları.',
     icon: 'rooms',
   },
   trainers: {
